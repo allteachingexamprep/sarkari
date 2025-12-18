@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarkari Portal | Sabse Tez Update</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Roboto', sans-serif; }</style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="bg-blue-800 text-white py-6 text-center shadow-md">
+        <h1 class="text-4xl font-extrabold italic tracking-tight">SARKARI JOBS PORTAL</h1>
+        <p class="mt-1 text-blue-200">www.yourdomain.com</p>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        
+        <div class="bg-white border-l-8 border-red-600 mb-8 p-3 shadow-sm flex items-center">
+            <span class="bg-red-600 text-white px-2 py-1 text-xs font-bold mr-3">LATEST</span>
+            <marquee class="text-red-700 font-semibold" id="top-flash"></marquee>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="bg-white rounded shadow-sm border border-gray-200">
+                <div class="bg-[#ff0000] text-white text-center py-2 font-bold text-lg">RESULT</div>
+                <div id="result-box" class="divide-y divide-gray-100"></div>
+            </div>
+
+            <div class="bg-white rounded shadow-sm border border-gray-200">
+                <div class="bg-[#0000ff] text-white text-center py-2 font-bold text-lg">ADMIT CARD</div>
+                <div id="admit-box" class="divide-y divide-gray-100"></div>
+            </div>
+
+            <div class="bg-white rounded shadow-sm border border-gray-200">
+                <div class="bg-[#228b22] text-white text-center py-2 font-bold text-lg">LATEST JOBS</div>
+                <div id="job-box" class="divide-y divide-gray-100"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // STEP 1: APNA DATA YAHAN PASTE KAREIN
+        // ==========================================
+        
+        const DATA_LIST = {
+            // Result Section
+            results: [
+                { title: "UP Police Constable Result 2024", link: "https://example.com/result1" },
+                { title: "SSC CGL Tier 1 Result", link: "https://example.com/result2" },
+                { title: "Bihar Board 10th Result Update", link: "#" },
+            ],
+
+            // Admit Card Section
+            admitCards: [
+                { title: "SSC GD Constable Admit Card 2025", link: "https://example.com/admit1" },
+                { title: "CTET Jan Exam Hall Ticket", link: "https://example.com/admit2" },
+                { title: "UPSSSC Junior Assistant Admit Card", link: "#" },
+            ],
+
+            // Latest Jobs Section
+            latestJobs: [
+                { title: "Railway RPF New Recruitment 2025", link: "https://example.com/job1" },
+                { title: "SSC MTS Online Form 2025", link: "https://example.com/job2" },
+                { title: "Airforce Agniveer Vayu Intake", link: "#" },
+                { title: "Navy SSC Officer Online Form", link: "#" },
+            ]
+        };
+
+        // ==========================================
+        // STEP 2: YE AUTO-DISPLAY KAREGA (ISE TOUCH NA KAREIN)
+        // ==========================================
+        
+        function renderLinks(data, elementId) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = data.map(item => `
+                <a href="${item.link}" target="_blank" class="block p-3 text-blue-700 hover:text-red-600 hover:bg-gray-50 text-[14px] font-medium transition-all">
+                    ${item.title} <span class="animate-pulse text-[10px] text-red-500 font-bold ml-1 italic">New</span>
+                </a>
+            `).join('');
+        }
+
+        // Run functions
+        renderLinks(DATA_LIST.results, 'result-box');
+        renderLinks(DATA_LIST.admitCards, 'admit-box');
+        renderLinks(DATA_LIST.latestJobs, 'job-box');
+
+        // Flash Marquee Update
+        document.getElementById('top-flash').innerText = DATA_LIST.latestJobs.map(j => j.title).join(' | ');
+    </script>
+
+    <footer class="mt-12 bg-gray-800 text-gray-400 py-8 text-center text-sm">
+        <p>© 2025 Sarkari Portal - Educational Website</p>
+    </footer>
+
+</body>
+</html>
